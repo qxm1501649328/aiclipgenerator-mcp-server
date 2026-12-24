@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qxm1501649328/aiclipgenerator-mcp-server",
+  "title": "AI Clip Generator",
+  "description": "Create short clips from public links or local videos, edit captions and download the results.",
+  "version": "0.1.0",
+  "websiteUrl": "https://aiclipgenerator.app/settings/api-keys",
+  "repository": {
+    "url": "https://github.com/qxm1501649328/aiclipgenerator-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@aiclipgenerator/mcp-server",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "AICLIPGENERATOR_API_KEY",
+          "description": "API key from https://aiclipgenerator.app/settings/api-keys",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "AICLIPGENERATOR_MCP_URL",
+          "description": "MCP endpoint for a trusted deployment. Defaults to https://aiclipgenerator.app/api/mcp."
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aiclipgenerator.app/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your AI Clip Generator API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

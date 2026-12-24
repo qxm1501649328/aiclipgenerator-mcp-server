@@ -1,0 +1,46 @@
+{
+  "name": "@aiclipgenerator/mcp-server",
+  "version": "0.1.0",
+  "description": "AI Clip Generator MCP server for public video links and local video files.",
+  "mcpName": "io.github.qxm1501649328/aiclipgenerator-mcp-server",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://aiclipgenerator.app/settings/api-keys",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qxm1501649328/aiclipgenerator-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qxm1501649328/aiclipgenerator-mcp-server/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-clip-generator",
+    "youtube-to-shorts",
+    "video-clipping",
+    "auto-captions",
+    "claude",
+    "cursor",
+    "aiclipgenerator"
+  ],
+  "engines": { "node": ">=22" },
+  "bin": { "aiclipgenerator-mcp-server": "dist/index.js" },
+  "files": ["dist", "server.json", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/proxy.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "file-type": "22.0.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "^5.8.3"
+  }
+}
